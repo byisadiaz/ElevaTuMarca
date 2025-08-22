@@ -37,7 +37,7 @@ No keywords were provided. Please provide keywords to determine the brand archet
 {{/if}}
 
 Brand Archetypes (choose from these):
-Casual/Natural, Traditional/Clásico, Elegante/Sofisticado, Romántico, Seductor, Creativo, Dramático, Zen
+Persuasivo, Resolutivo, Cercano, Conservador, Idealista, Introspectivo, Histriónico, Visionario
 
 Return the top three archetypes as a JSON array of strings. If no keywords are provided, return an empty array.
 `,

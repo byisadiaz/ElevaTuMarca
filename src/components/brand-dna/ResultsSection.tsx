@@ -24,20 +24,18 @@ type ResultsSectionProps = {
 };
 
 const titles = [
-    '1ro - Estilo Potenciador Dominante', 
-    '2do - Estilo Potenciador Complementario', 
-    '3ro - Estilo Potenciador Matizante'
+    '1ro - Arquetipo Potenciador Dominante', 
+    '2do - Arquetipo Potenciador Complementario', 
+    '3ro - Arquetipo Potenciador Matizante'
 ];
-const chartColors = ['#EF4444', '#3B82F6', '#84CC16'];
 
 
 export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsSectionProps) {
   const [chartData, setChartData] = useState<{ name: string; value: number; fill: string; }[]>([]);
 
   useEffect(() => {
-    // Generate random percentages for the chart to avoid hydration mismatch
-    // In a real scenario, this data would come from the AI analysis
-    const data = archetypes.map((_, index) => {
+    const data = archetypes.map((archetypeName, index) => {
+        const styleData = universalStyles[archetypeName as keyof typeof universalStyles];
         let value;
         if (index === 0) value = Math.floor(Math.random() * 21) + 80; // 80-100
         else if (index === 1) value = Math.floor(Math.random() * 21) + 60; // 60-80
@@ -45,7 +43,7 @@ export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsS
         return {
           name: (index + 1).toString(),
           value: value,
-          fill: chartColors[index],
+          fill: styleData?.color || '#cccccc',
         };
       });
     setChartData(data);
@@ -56,19 +54,19 @@ export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsS
       <h2 className="text-3xl md:text-4xl font-headline font-bold mb-3">
         ¡El ADN de <span className="gradient-text">{brandName}</span> Revelado!
       </h2>
-      <p className="text-lg text-foreground/80 mb-12">Tus 3 Estilos Universales dominantes son:</p>
+      <p className="text-lg text-foreground/80 mb-12">Tus 3 Arquetipos Universales de la Comunicación dominantes son:</p>
       
       <div className="space-y-12 max-w-4xl mx-auto">
-        {archetypes.map((styleName, index) => {
-          const styleData = universalStyles[styleName as keyof typeof universalStyles];
+        {archetypes.map((archetypeName, index) => {
+          const styleData = universalStyles[archetypeName as keyof typeof universalStyles];
           const currentChartData = chartData[index] ? [chartData[index]] : [];
           if (!styleData) return null;
 
           return (
-            <div key={styleName} className="flex flex-col md:flex-row items-center gap-8 text-left">
+            <div key={archetypeName} className="flex flex-col md:flex-row items-center gap-8 text-left">
               <div className="w-full md:w-2/3">
                 <h3 className="text-2xl md:text-3xl font-bold font-headline mb-2">
-                    {titles[index]} - <span style={{color: chartColors[index]}}>{styleName.split('/')[0]}</span>
+                    {titles[index]} - <span style={{color: styleData.color}}>{archetypeName}</span>
                 </h3>
                 <p className="text-base text-foreground/80" dangerouslySetInnerHTML={{ __html: styleData.meaning.replace('El cerebro de tu cliente se conecta con la', 'Te perciben como una marca que evoca') }}></p>
               </div>
@@ -118,23 +116,27 @@ export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsS
           Ahora, traducimos esta esencia en contenido que convierte. Usa estas ideas como punto de partida para tus próximos Reels.
         </p>
         <div className="space-y-8 max-w-3xl mx-auto text-left">
-          {contentIdeas.map((idea, index) => (
-            <Card key={idea.styleName} className="shadow-lg border-accent/20 bg-card/50">
-              <CardHeader>
-                <CardTitle className="text-xl font-bold font-headline" style={{color: chartColors[index]}}>Idea para tu Estilo {idea.styleName.split('/')[0]}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <h5 className="font-semibold text-foreground/90 mb-1">Gancho Reptiliano (Hook)</h5>
-                  <p className="text-foreground/80" dangerouslySetInnerHTML={{ __html: idea.hook.replace('Tu marca', `<strong>${brandName}</strong>`) }}></p>
-                </div>
-                <div>
-                  <h5 className="font-semibold text-foreground/90 mb-1">Idea de Storytelling</h5>
-                  <p className="text-foreground/80">{idea.storytelling}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+          {contentIdeas.map((idea) => {
+            const styleData = universalStyles[idea.styleName as keyof typeof universalStyles];
+            if (!styleData) return null;
+            return (
+                <Card key={idea.styleName} className="shadow-lg border-accent/20 bg-card/50">
+                <CardHeader>
+                    <CardTitle className="text-xl font-bold font-headline" style={{color: styleData.color}}>Idea para tu Arquetipo {idea.styleName}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div>
+                    <h5 className="font-semibold text-foreground/90 mb-1">Gancho Reptiliano (Hook)</h5>
+                    <p className="text-foreground/80" dangerouslySetInnerHTML={{ __html: idea.hook.replace('Tu marca', `<strong>${brandName}</strong>`) }}></p>
+                    </div>
+                    <div>
+                    <h5 className="font-semibold text-foreground/90 mb-1">Idea de Storytelling</h5>
+                    <p className="text-foreground/80">{idea.storytelling}</p>
+                    </div>
+                </CardContent>
+                </Card>
+            )
+          })}
         </div>
       </div>
     </section>

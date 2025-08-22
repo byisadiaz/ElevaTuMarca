@@ -36,14 +36,46 @@ export const nicheData = {
 };
 
 export const universalStyles = {
-    'Casual/Natural': { keywords: ['Sencilla', 'Cercana', 'Cómoda', 'Libre', 'Descomplicada', 'Natural'], meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">autenticidad y la confianza</strong>. Te perciben como una marca honesta y accesible, generando una sensación de amistad y comodidad.' },
-    'Tradicional/Clásico': { keywords: ['Profesional', 'Disciplinada', 'Confiable', 'Rigurosa', 'Formal', 'Clásica'], meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">seguridad y el orden</strong>. Te perciben como una marca fiable y experta, una apuesta segura que nunca falla.' },
-    'Elegante/Sofisticado': { keywords: ['Distinguida', 'Imponente', 'Meticulosa', 'Exclusiva', 'Refinada', 'Líder'], meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">seguridad y la distinción</strong>. Te perciben como una marca que evoca estatus, control y aspiración.' },
-    'Romántico': { keywords: ['Delicada', 'Empática', 'Amorosa', 'Sentimental', 'Conectada', 'Dulce'], meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">conexión y el cuidado</strong>. Te perciben como una marca que entiende sus emociones y les ofrece un refugio de ternura y afecto.' },
-    'Seductor': { keywords: ['Magnética', 'Atractiva', 'Provocadora', 'Sensual', 'Apasionada', 'Irresistible'], meaning: 'El cerebro de tu cliente se conecta con el <strong class="text-primary">deseo y el poder personal</strong>. Te perciben como una marca que despierta la pasión y la autoconfianza.' },
-    'Creativo': { keywords: ['Original', 'Innovadora', 'Expresiva', 'Artística', 'Visionaria', 'Diferente'], meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">libertad y la autoexpresión</strong>. Te perciben como una marca que rompe moldes y les da permiso para ser únicos.' },
-    'Dramático': { keywords: ['Impactante', 'Vanguardista', 'Excéntrica', 'Intensa', 'Arriesgada', 'Teatral'], meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">audacia y la notoriedad</strong>. Te perciben como una marca que no pide permiso, que se impone y deja una huella imborrable.' },
-    'Zen': { keywords: ['Tranquila', 'Espiritual', 'Equilibrada', 'Reflexiva', 'Natural', 'Serena'], meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">paz y la claridad mental</strong>. Te perciben como una marca que ofrece un escape del caos, un momento de calma y bienestar.' }
+    'Persuasivo': { 
+        keywords: ['Magnética', 'Atractiva', 'Provocadora', 'Sensual', 'Apasionada', 'Irresistible'], 
+        meaning: 'El cerebro de tu cliente se conecta con el <strong class="text-primary">deseo y el poder personal</strong>. Te perciben como una marca que despierta la pasión y la autoconfianza.',
+        color: '#EF4444' // Red
+    },
+    'Resolutivo': { 
+        keywords: ['Original', 'Innovadora', 'Expresiva', 'Artística', 'Visionaria', 'Diferente'], 
+        meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">libertad y la autoexpresión</strong>. Te perciben como una marca que rompe moldes y les da permiso para ser únicos.',
+        color: '#F97316' // Orange
+    },
+    'Cercano': { 
+        keywords: ['Sencilla', 'Cercana', 'Cómoda', 'Libre', 'Descomplicada', 'Natural'], 
+        meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">autenticidad y la confianza</strong>. Te perciben como una marca honesta y accesible, generando una sensación de amistad y comodidad.',
+        color: '#6B7280' // Gray
+    },
+    'Conservador': { 
+        keywords: ['Profesional', 'Disciplinada', 'Confiable', 'Rigurosa', 'Formal', 'Clásica'], 
+        meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">seguridad y el orden</strong>. Te perciben como una marca fiable y experta, una apuesta segura que nunca falla.',
+        color: '#EAB308' // Yellow
+    },
+    'Idealista': { 
+        keywords: ['Delicada', 'Empática', 'Amorosa', 'Sentimental', 'Conectada', 'Dulce'], 
+        meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">conexión y el cuidado</strong>. Te perciben como una marca que entiende sus emociones y les ofrece un refugio de ternura y afecto.',
+        color: '#22C55E' // Green
+    },
+    'Introspectivo': { 
+        keywords: ['Tranquila', 'Espiritual', 'Equilibrada', 'Reflexiva', 'Natural', 'Serena'], 
+        meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">paz y la claridad mental</strong>. Te perciben como una marca que ofrece un escape del caos, un momento de calma y bienestar.',
+        color: '#D2B48C' // Beige/Tan
+    },
+    'Histriónico': { 
+        keywords: ['Impactante', 'Vanguardista', 'Excéntrica', 'Intensa', 'Arriesgada', 'Teatral'], 
+        meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">audacia y la notoriedad</strong>. Te perciben como una marca que no pide permiso, que se impone y deja una huella imborrable.',
+        color: '#14B8A6' // Turquoise/Teal
+    },
+    'Visionario': { 
+        keywords: ['Distinguida', 'Imponente', 'Meticulosa', 'Exclusiva', 'Refinada', 'Líder'], 
+        meaning: 'El cerebro de tu cliente se conecta con la <strong class="text-primary">seguridad y la distinción</strong>. Te perciben como una marca que evoca estatus, control y aspiración.',
+        color: '#4F46E5' // Indigo
+    }
 };
 
 export const testSteps = [
