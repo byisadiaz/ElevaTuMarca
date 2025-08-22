@@ -5,8 +5,6 @@ export function Header() {
         <span className="font-semibold">Isa Díaz®</span>
         <span>&</span>
         <span className="font-semibold">EmiReels</span>
-        <span>&</span>
-        <span className="font-semibold">Reina Agencia</span>
       </div>
     </header>
   );
