@@ -41,6 +41,24 @@ export default function Home() {
     }
   };
 
+  const handleBack = () => {
+    if (step > 1) {
+      setStep(step - 1);
+      // When going back from a keyword step to the previous one, remove the last set of keywords
+      if (step > 2 && step <= testSteps.length + 1) {
+        // The keywords from the previous step need to be removed.
+        // `step - 3` corresponds to the config of the step we are going *back* to.
+        const keywordsToRemoveCount = testSteps[step - 3].selections;
+        // Find the starting index of the keywords for the current step.
+        let startIndex = 0;
+        for (let i = 0; i < step - 2; i++) {
+          startIndex += testSteps[i].selections;
+        }
+        setAllSelectedKeywords(prev => prev.slice(0, startIndex));
+      }
+    }
+  };
+
   const runAIAnalysis = async (finalKeywords: string[]) => {
     setStep(5); // Loading state
     if (!brandInfo) {
@@ -106,7 +124,8 @@ export default function Home() {
                     <StepKeywords 
                       key={step} 
                       stepConfig={testSteps[step - 2]} 
-                      onSubmit={handleKeywordsSubmit} 
+                      onSubmit={handleKeywordsSubmit}
+                      onBack={handleBack}
                     />
                   )}
                   {step === 5 && <LoadingSpinner />}

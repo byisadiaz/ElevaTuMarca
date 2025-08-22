@@ -14,6 +14,7 @@ type StepConfig = {
 type StepKeywordsProps = {
   stepConfig: StepConfig;
   onSubmit: (keywords: string[]) => void;
+  onBack: () => void;
 };
 
 const shuffle = <T,>(array: T[]): T[] => {
@@ -28,7 +29,7 @@ const shuffle = <T,>(array: T[]): T[] => {
 const allKeywords = Object.values(universalStyles).flatMap(style => style.keywords);
 const uniqueKeywords = [...new Set(allKeywords)];
 
-export function StepKeywords({ stepConfig, onSubmit }: StepKeywordsProps) {
+export function StepKeywords({ stepConfig, onSubmit, onBack }: StepKeywordsProps) {
   const [selectedKeywords, setSelectedKeywords] = useState<string[]>([]);
 
   const keywordsForStep = useMemo(() => shuffle(uniqueKeywords).slice(0, 24), []);
@@ -81,14 +82,24 @@ export function StepKeywords({ stepConfig, onSubmit }: StepKeywordsProps) {
       <p className="mt-6 text-gray-500 font-medium">
         Selecciones restantes: {remainingSelections}
       </p>
-      <Button
-        onClick={handleSubmit}
-        disabled={!isStepComplete}
-        size="lg"
-        className="mt-8 bg-accent text-accent-foreground font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-accent/90 transition-transform transform hover:scale-105 disabled:bg-gray-400 disabled:cursor-not-allowed"
-      >
-        Siguiente
-      </Button>
+      <div className="mt-8 flex justify-center gap-4">
+        <Button
+            onClick={onBack}
+            size="lg"
+            variant="outline"
+            className="font-bold py-3 px-8 rounded-lg"
+        >
+            Atrás
+        </Button>
+        <Button
+          onClick={handleSubmit}
+          disabled={!isStepComplete}
+          size="lg"
+          className="bg-accent text-accent-foreground font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-accent/90 transition-transform transform hover:scale-105 disabled:bg-gray-400 disabled:cursor-not-allowed"
+        >
+          Siguiente
+        </Button>
+      </div>
     </div>
   );
 }
