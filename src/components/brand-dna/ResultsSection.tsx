@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { universalStyles } from "@/lib/data";
 import {
   RadialBarChart,
@@ -9,6 +10,7 @@ import {
   PolarAngleAxis,
   ResponsiveContainer,
 } from 'recharts';
+import { Loader2 } from 'lucide-react';
 
 
 export type ContentIdea = {
@@ -21,6 +23,8 @@ type ResultsSectionProps = {
   brandName: string;
   archetypes: string[];
   contentIdeas: ContentIdea[];
+  onGenerateNewIdeas: () => void;
+  isGeneratingIdeas: boolean;
 };
 
 const titles = [
@@ -30,7 +34,7 @@ const titles = [
 ];
 
 
-export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsSectionProps) {
+export function ResultsSection({ brandName, archetypes, contentIdeas, onGenerateNewIdeas, isGeneratingIdeas }: ResultsSectionProps) {
   const [chartData, setChartData] = useState<{ name: string; value: number; fill: string; }[]>([]);
 
   useEffect(() => {
@@ -126,7 +130,7 @@ export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsS
             return (
                 <Card key={idea.styleName} className="shadow-lg border-accent/20 bg-card/50">
                 <CardHeader>
-                    <CardTitle className="text-xl font-bold font-headline" style={{color: styleData.color}}>Idea para tu Arquetipo {idea.styleName}</CardTitle>
+                    <CardTitle className="text-xl font-bold font-headline" style={{color: styleData.color}}>Idea de Contenido para tu Arquetipo {idea.styleName}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div>
@@ -141,6 +145,23 @@ export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsS
                 </Card>
             )
           })}
+        </div>
+        <div className="mt-12 text-center">
+            <Button
+                onClick={onGenerateNewIdeas}
+                disabled={isGeneratingIdeas}
+                size="lg"
+                className="bg-accent text-accent-foreground font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-accent/90 transition-transform transform hover:scale-105"
+            >
+                {isGeneratingIdeas ? (
+                    <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Generando...
+                    </>
+                ) : (
+                    'Generar Nuevas Ideas'
+                )}
+            </Button>
         </div>
       </div>
     </section>

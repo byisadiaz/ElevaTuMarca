@@ -22,6 +22,7 @@ export default function Home() {
   const [allSelectedKeywords, setAllSelectedKeywords] = useState<string[]>([]);
   const [archetypes, setArchetypes] = useState<string[]>([]);
   const [contentIdeas, setContentIdeas] = useState<ContentIdea[]>([]);
+  const [isGeneratingIdeas, setIsGeneratingIdeas] = useState(false);
   const { toast } = useToast();
 
   const handleBrandInfoSubmit = (data: BrandInfo) => {
@@ -90,6 +91,26 @@ export default function Home() {
       setStep(testSteps.length + 1); // Go back to last keyword step
     }
   };
+  
+  const handleGenerateNewIdeas = async () => {
+    if (!brandInfo || archetypes.length === 0) {
+      toast({ title: "Error", description: "Brand information or archetypes are missing.", variant: "destructive" });
+      return;
+    }
+    setIsGeneratingIdeas(true);
+    try {
+      const contentIdeasResult = await generateContentIdeas({
+        brandName: brandInfo.brandName,
+        dominantStyles: archetypes,
+      });
+      setContentIdeas(contentIdeasResult);
+    } catch (error) {
+      console.error("Failed to generate new content ideas:", error);
+      toast({ title: "An Error Occurred", description: "Something went wrong while generating new ideas. Please try again.", variant: "destructive" });
+    } finally {
+      setIsGeneratingIdeas(false);
+    }
+  };
 
   const progressValue = useMemo(() => {
     if (step === 0) return 0;
@@ -139,6 +160,8 @@ export default function Home() {
                   brandName={brandInfo.brandName}
                   archetypes={archetypes}
                   contentIdeas={contentIdeas}
+                  onGenerateNewIdeas={handleGenerateNewIdeas}
+                  isGeneratingIdeas={isGeneratingIdeas}
                 />
                 <CtaSection />
               </>
