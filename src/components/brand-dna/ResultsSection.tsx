@@ -1,5 +1,15 @@
+"use client";
+
+import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { universalStyles } from "@/lib/data";
+import {
+  RadialBarChart,
+  RadialBar,
+  PolarAngleAxis,
+  ResponsiveContainer,
+} from 'recharts';
+
 
 export type ContentIdea = {
   styleName: string;
@@ -13,53 +23,114 @@ type ResultsSectionProps = {
   contentIdeas: ContentIdea[];
 };
 
+const titles = [
+    '1ro - Estilo Potenciador Dominante', 
+    '2do - Estilo Potenciador Complementario', 
+    '3ro - Estilo Potenciador Matizante'
+];
+const chartColors = ['#EF4444', '#3B82F6', '#84CC16'];
+
+
 export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsSectionProps) {
-  const titles = ['Estilo Primario', 'Estilo Secundario', 'Estilo Terciario'];
+  const [chartData, setChartData] = useState<{ name: string; value: number; fill: string; }[]>([]);
+
+  useEffect(() => {
+    // Generate random percentages for the chart to avoid hydration mismatch
+    // In a real scenario, this data would come from the AI analysis
+    const data = archetypes.map((_, index) => {
+        let value;
+        if (index === 0) value = Math.floor(Math.random() * 21) + 80; // 80-100
+        else if (index === 1) value = Math.floor(Math.random() * 21) + 60; // 60-80
+        else value = Math.floor(Math.random() * 21) + 40; // 40-60
+        return {
+          name: (index + 1).toString(),
+          value: value,
+          fill: chartColors[index],
+        };
+      });
+    setChartData(data);
+  }, [archetypes]);
 
   return (
     <section id="results-section" className="py-12 md:py-20 text-center animate-fade-in">
       <h2 className="text-3xl md:text-4xl font-headline font-bold mb-3">
         ¡El ADN de <span className="gradient-text">{brandName}</span> Revelado!
       </h2>
-      <p className="text-lg text-gray-600 mb-8">Tus 3 Estilos Universales dominantes son:</p>
+      <p className="text-lg text-foreground/80 mb-12">Tus 3 Estilos Universales dominantes son:</p>
       
-      <div className="space-y-8 max-w-3xl mx-auto">
+      <div className="space-y-12 max-w-4xl mx-auto">
         {archetypes.map((styleName, index) => {
           const styleData = universalStyles[styleName as keyof typeof universalStyles];
+          const currentChartData = chartData[index] ? [chartData[index]] : [];
           if (!styleData) return null;
+
           return (
-            <Card key={styleName} className="text-left shadow-lg border-primary/20">
-              <CardHeader>
-                <p className="text-sm uppercase tracking-widest text-gray-500 mb-2">{titles[index]}</p>
-                <CardTitle className="text-2xl md:text-3xl font-bold text-primary font-headline">{styleName}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-lg text-gray-700" dangerouslySetInnerHTML={{ __html: styleData.meaning }}></p>
-              </CardContent>
-            </Card>
+            <div key={styleName} className="flex flex-col md:flex-row items-center gap-8 text-left">
+              <div className="w-full md:w-2/3">
+                <h3 className="text-2xl md:text-3xl font-bold font-headline mb-2">
+                    {titles[index]} - <span style={{color: chartColors[index]}}>{styleName.split('/')[0]}</span>
+                </h3>
+                <p className="text-base text-foreground/80" dangerouslySetInnerHTML={{ __html: styleData.meaning.replace('El cerebro de tu cliente se conecta con la', 'Te perciben como una marca que evoca') }}></p>
+              </div>
+              <div className="w-full md:w-1/3 h-48">
+                 {chartData.length > 0 && (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <RadialBarChart
+                            innerRadius="80%"
+                            outerRadius="100%"
+                            barSize={12}
+                            data={currentChartData}
+                            startAngle={90}
+                            endAngle={-270}
+                        >
+                            <PolarAngleAxis
+                                type="number"
+                                domain={[0, 100]}
+                                angleAxisId={0}
+                                tick={false}
+                            />
+                            <RadialBar
+                                background={{ fill: '#404040' }}
+                                dataKey="value"
+                                cornerRadius={10}
+                            />
+                            <text
+                                x="50%"
+                                y="50%"
+                                textAnchor="middle"
+                                dominantBaseline="middle"
+                                className="text-4xl font-bold fill-foreground"
+                            >
+                                {`${currentChartData[0]?.value || 0}%`}
+                            </text>
+                        </RadialBarChart>
+                    </ResponsiveContainer>
+                 )}
+              </div>
+            </div>
           )
         })}
       </div>
 
-      <div className="mt-16">
+      <div className="mt-20">
         <h3 className="text-2xl md:text-3xl font-headline font-bold mb-3">Tu Contenido Estratégico Express</h3>
-        <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-10">
+        <p className="text-lg text-foreground/80 max-w-3xl mx-auto mb-10">
           Ahora, traducimos esta esencia en contenido que convierte. Usa estas ideas como punto de partida para tus próximos Reels.
         </p>
         <div className="space-y-8 max-w-3xl mx-auto text-left">
-          {contentIdeas.map((idea) => (
-            <Card key={idea.styleName} className="shadow-lg border-accent/20">
+          {contentIdeas.map((idea, index) => (
+            <Card key={idea.styleName} className="shadow-lg border-accent/20 bg-card/50">
               <CardHeader>
-                <CardTitle className="text-xl font-bold text-accent font-headline">Idea para tu Estilo {idea.styleName.split('/')[0]}</CardTitle>
+                <CardTitle className="text-xl font-bold font-headline" style={{color: chartColors[index]}}>Idea para tu Estilo {idea.styleName.split('/')[0]}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <h5 className="font-semibold text-gray-800 mb-1">Gancho Reptiliano (Hook)</h5>
-                  <p className="text-gray-600" dangerouslySetInnerHTML={{ __html: idea.hook.replace('Tu marca', `<strong>${brandName}</strong>`) }}></p>
+                  <h5 className="font-semibold text-foreground/90 mb-1">Gancho Reptiliano (Hook)</h5>
+                  <p className="text-foreground/80" dangerouslySetInnerHTML={{ __html: idea.hook.replace('Tu marca', `<strong>${brandName}</strong>`) }}></p>
                 </div>
                 <div>
-                  <h5 className="font-semibold text-gray-800 mb-1">Idea de Storytelling</h5>
-                  <p className="text-gray-600">{idea.storytelling}</p>
+                  <h5 className="font-semibold text-foreground/90 mb-1">Idea de Storytelling</h5>
+                  <p className="text-foreground/80">{idea.storytelling}</p>
                 </div>
               </CardContent>
             </Card>
