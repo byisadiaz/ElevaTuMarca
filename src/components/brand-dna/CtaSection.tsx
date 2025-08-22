@@ -20,6 +20,9 @@ export function CtaSection() {
       >
         <a href="#">Regístrate GRATIS a 'Eleva Tu Marca'</a>
       </Button>
+      <p className="text-sm text-muted-foreground mt-4 max-w-md mx-auto">
+        Asegura tu cupo ahora para que no te quedes por fuera. El entrenamiento es gratuito pero los cupos son limitados.
+      </p>
     </section>
   );
 }
