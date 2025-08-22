@@ -10,7 +10,7 @@ export function CtaSection() {
       <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">
         El Siguiente Paso: Eleva Tu Marca a Otro Nivel
       </h2>
-      <p className="text-lg text-gray-800 font-medium max-w-3xl mx-auto mb-10">
+      <p className="text-lg text-muted-foreground font-medium max-w-3xl mx-auto mb-10">
         El entrenamiento gratuito <strong className="gradient-text">'Eleva Tu Marca'</strong> es el siguiente paso lógico para construir una marca con impacto, ventas consistentes y clientes premium.
       </p>
       <Button
