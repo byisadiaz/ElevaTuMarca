@@ -87,39 +87,46 @@ export default function Home() {
   const showResults = step === 6;
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+    <div className="flex flex-col min-h-screen">
       <Header />
-      <main>
-        {showIntro && <IntroSection onStart={() => setStep(1)} />}
-        
-        {showTestContainer && (
-          <section id="test-section" className="py-12 md:py-20">
-            <Card className="bg-card/80 p-6 sm:p-8 md:p-12 text-center rounded-2xl animate-fade-in">
-              <Progress value={progressValue} className="mb-8 h-2.5" />
-              {step === 1 && <StepBrandInfo onSubmit={handleBrandInfoSubmit} />}
-              {step >= 2 && step <= testSteps.length + 1 && (
-                <StepKeywords 
-                  key={step} 
-                  stepConfig={testSteps[step - 2]} 
-                  onSubmit={handleKeywordsSubmit} 
-                />
-              )}
-              {step === 5 && <LoadingSpinner />}
-            </Card>
-          </section>
-        )}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl flex-grow">
+        <main className="flex flex-col items-center text-center py-8">
+          <h1 className="text-3xl md:text-4xl font-headline font-bold mb-8">
+            Eleva tu Marca
+          </h1>
+          <div className="w-full">
+            {showIntro && <IntroSection onStart={() => setStep(1)} />}
+            
+            {showTestContainer && (
+              <section id="test-section" className="py-12 md:py-20">
+                <Card className="bg-card/80 p-6 sm:p-8 md:p-12 text-center rounded-2xl animate-fade-in">
+                  <Progress value={progressValue} className="mb-8 h-2.5" />
+                  {step === 1 && <StepBrandInfo onSubmit={handleBrandInfoSubmit} />}
+                  {step >= 2 && step <= testSteps.length + 1 && (
+                    <StepKeywords 
+                      key={step} 
+                      stepConfig={testSteps[step - 2]} 
+                      onSubmit={handleKeywordsSubmit} 
+                    />
+                  )}
+                  {step === 5 && <LoadingSpinner />}
+                </Card>
+              </section>
+            )}
 
-        {showResults && brandInfo && (
-          <>
-            <ResultsSection 
-              brandName={brandInfo.brandName}
-              archetypes={archetypes}
-              contentIdeas={contentIdeas}
-            />
-            <CtaSection />
-          </>
-        )}
-      </main>
+            {showResults && brandInfo && (
+              <>
+                <ResultsSection 
+                  brandName={brandInfo.brandName}
+                  archetypes={archetypes}
+                  contentIdeas={contentIdeas}
+                />
+                <CtaSection />
+              </>
+            )}
+          </div>
+        </main>
+      </div>
       <Footer />
     </div>
   );

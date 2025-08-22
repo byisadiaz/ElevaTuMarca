@@ -7,9 +7,9 @@ type IntroSectionProps = {
 export function IntroSection({ onStart }: IntroSectionProps) {
   return (
     <section id="intro" className="text-center py-12 md:py-16">
-      <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold leading-tight mb-4">
+      <h2 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold leading-tight mb-4">
         ¿Tu Marca es <span className="gradient-text">Invisible o Inolvidable</span>?
-      </h1>
+      </h2>
       <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8">
         Esta Mini-Guía Express te revelará el{' '}
         <strong className="font-semibold">código secreto del ADN de tu marca</strong>:
