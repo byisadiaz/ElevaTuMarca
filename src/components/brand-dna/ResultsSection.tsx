@@ -24,9 +24,9 @@ type ResultsSectionProps = {
 };
 
 const titles = [
-    '1ro - Arquetipo Potenciador Dominante', 
-    '2do - Arquetipo Potenciador Complementario', 
-    '3ro - Arquetipo Potenciador Matizante'
+    '1ro - Arquetipo Dominante', 
+    '2do - Arquetipo Complementario', 
+    '3ro - Arquetipo Matizante'
 ];
 
 
@@ -34,19 +34,22 @@ export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsS
   const [chartData, setChartData] = useState<{ name: string; value: number; fill: string; }[]>([]);
 
   useEffect(() => {
-    const data = archetypes.map((archetypeName, index) => {
-        const styleData = universalStyles[archetypeName as keyof typeof universalStyles];
-        let value;
-        if (index === 0) value = Math.floor(Math.random() * 21) + 80; // 80-100
-        else if (index === 1) value = Math.floor(Math.random() * 21) + 60; // 60-80
-        else value = Math.floor(Math.random() * 21) + 40; // 40-60
-        return {
-          name: (index + 1).toString(),
-          value: value,
-          fill: styleData?.color || '#cccccc',
-        };
-      });
-    setChartData(data);
+    // This check is to prevent hydration errors by ensuring Math.random() only runs on the client.
+    if (typeof window !== 'undefined') {
+      const data = archetypes.map((archetypeName, index) => {
+          const styleData = universalStyles[archetypeName as keyof typeof universalStyles];
+          let value;
+          if (index === 0) value = Math.floor(Math.random() * 21) + 80; // 80-100
+          else if (index === 1) value = Math.floor(Math.random() * 21) + 60; // 60-80
+          else value = Math.floor(Math.random() * 21) + 40; // 40-60
+          return {
+            name: (index + 1).toString(),
+            value: value,
+            fill: styleData?.color || '#cccccc',
+          };
+        });
+      setChartData(data);
+    }
   }, [archetypes]);
 
   return (
@@ -68,6 +71,7 @@ export function ResultsSection({ brandName, archetypes, contentIdeas }: ResultsS
                 <h3 className="text-2xl md:text-3xl font-bold font-headline mb-2">
                     {titles[index]} - <span style={{color: styleData.color}}>{archetypeName}</span>
                 </h3>
+                <p className="font-semibold text-foreground/90 mb-2">Está ligado a un estilo {styleData.fashionStyle}.</p>
                 <p className="text-base text-foreground/80" dangerouslySetInnerHTML={{ __html: styleData.meaning.replace('El cerebro de tu cliente se conecta con la', 'Te perciben como una marca que evoca') }}></p>
               </div>
               <div className="w-full md:w-1/3 h-48">
