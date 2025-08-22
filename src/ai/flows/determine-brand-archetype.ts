@@ -31,7 +31,7 @@ const prompt = ai.definePrompt({
   prompt: `Determine the top three brand archetypes based on the following keywords:
 
 {{#if keywords}}
-Keywords: {{keywords.join ", "}}
+Keywords: {{#each keywords}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
 {{else}}
 No keywords were provided. Please provide keywords to determine the brand archetypes.
 {{/if}}
