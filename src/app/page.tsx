@@ -17,7 +17,7 @@ import { generateContentIdeas } from '@/ai/flows/generate-content-ideas';
 import { useToast } from "@/hooks/use-toast";
 
 export default function Home() {
-  const [step, setStep] = useState(0); // 0: brand-info, 1-3: keywords, 4: loading, 5: results
+  const [step, setStep] = useState(0); // 0: intro, 1: brand-info, 2-4: keywords, 5: loading, 6: results
   const [brandInfo, setBrandInfo] = useState<BrandInfo | null>(null);
   const [allSelectedKeywords, setAllSelectedKeywords] = useState<string[]>([]);
   const [archetypes, setArchetypes] = useState<string[]>([]);
@@ -26,14 +26,15 @@ export default function Home() {
 
   const handleBrandInfoSubmit = (data: BrandInfo) => {
     setBrandInfo(data);
-    setStep(1);
+    setStep(2); // Move to first keyword step
   };
 
   const handleKeywordsSubmit = (selectedKeywords: string[]) => {
     const updatedKeywords = [...allSelectedKeywords, ...selectedKeywords];
     setAllSelectedKeywords(updatedKeywords);
-
-    if (step < testSteps.length) {
+    
+    // step is 2, 3, 4 for keywords. testSteps length is 3.
+    if (step < testSteps.length + 1) {
       setStep(step + 1);
     } else {
       runAIAnalysis(updatedKeywords);
@@ -41,10 +42,10 @@ export default function Home() {
   };
 
   const runAIAnalysis = async (finalKeywords: string[]) => {
-    setStep(4); // Loading state
+    setStep(5); // Loading state
     if (!brandInfo) {
       toast({ title: "Error", description: "Brand information is missing.", variant: "destructive" });
-      setStep(0);
+      setStep(1);
       return;
     }
 
@@ -52,8 +53,9 @@ export default function Home() {
       const archetypeResult = await determineBrandArchetype({ keywords: finalKeywords });
       if (!archetypeResult || archetypeResult.archetypes.length === 0) {
         toast({ title: "Analysis Incomplete", description: "We couldn't determine your archetypes. Please try selecting keywords again.", variant: "destructive" });
-        setStep(testSteps.length);
-        setAllSelectedKeywords(allSelectedKeywords.slice(0, allSelectedKeywords.length - testSteps[testSteps.length-1].selections));
+        setStep(testSteps.length + 1); // Go back to last keyword step
+        const lastKeywordSelectionCount = testSteps[testSteps.length-1].selections;
+        setAllSelectedKeywords(allSelectedKeywords.slice(0, allSelectedKeywords.length - lastKeywordSelectionCount));
         return;
       }
       setArchetypes(archetypeResult.archetypes);
@@ -63,42 +65,46 @@ export default function Home() {
         dominantStyles: archetypeResult.archetypes,
       });
       setContentIdeas(contentIdeasResult);
-      setStep(5);
+      setStep(6);
     } catch (error) {
       console.error("AI analysis failed:", error);
       toast({ title: "An Error Occurred", description: "Something went wrong during the analysis. Please try again.", variant: "destructive" });
-      setStep(testSteps.length);
+      setStep(testSteps.length + 1); // Go back to last keyword step
     }
   };
 
   const progressValue = useMemo(() => {
-    const totalSteps = testSteps.length + 1; // +1 for brand info form
-    if (step > totalSteps) return 100;
-    return (step / totalSteps) * 100;
+    if (step === 0) return 0;
+    if (step === 6) return 100;
+    // +1 for brand info step
+    const totalSteps = testSteps.length + 1;
+    // -1 because step starts at 1 for the form
+    return ((step - 1) / totalSteps) * 100;
   }, [step]);
   
-  const showTestContainer = step < 5;
-  const showResults = step === 5;
+  const showIntro = step === 0;
+  const showTestContainer = step > 0 && step < 6;
+  const showResults = step === 6;
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
       <Header />
       <main>
-        <IntroSection />
+        {showIntro && <IntroSection onStart={() => setStep(1)} />}
         
         {showTestContainer && (
           <section id="test-section" className="py-12 md:py-20">
             <Card className="bg-card/80 p-6 sm:p-8 md:p-12 text-center rounded-2xl animate-fade-in">
               <Progress value={progressValue} className="mb-8 h-2.5" />
-              {step === 0 && <StepBrandInfo onSubmit={handleBrandInfoSubmit} />}
-              {step > 0 && step <= testSteps.length && (
+              {step === 1 && <StepBrandInfo onSubmit={handleBrandInfoSubmit} />}
+              {step >= 2 && step <= testSteps.length + 1 && (
                 <StepKeywords 
                   key={step} 
-                  stepConfig={testSteps[step - 1]} 
+                  stepConfig={testSteps[step - 2]} 
                   onSubmit={handleKeywordsSubmit} 
                 />
               )}
-              {step === 4 && <LoadingSpinner />}
+              {step === 5 && <LoadingSpinner />}
             </Card>
           </section>
         )}
